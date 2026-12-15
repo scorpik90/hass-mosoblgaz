@@ -35,6 +35,29 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "meter_verification_overdue": {
+                "name": "Поверка просрочена",
+                "state": {
+                    "on": "Просрочена",
+                    "off": "В норме"
+                },
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Код договора"
+                    },
+                    "meter_code": {
+                        "name": "Код счётчика"
+                    },
+                    "next_check_date": {
+                        "name": "Дата следующей поверки"
+                    },
+                    "serial": {
+                        "name": "Серийный номер"
+                    }
+                }
+            }
+        },
         "sensor": {
             "contract": {
                 "name": "Баланс",
@@ -243,6 +266,40 @@
                     },
                     "previous_value": {
                         "name": "Предыдущее показание"
+                    },
+                    "serial": {
+                        "name": "Серийный номер"
+                    }
+                }
+            },
+            "meter_consumption": {
+                "name": "Расход за последний период",
+                "state_attributes": {
+                    "collected_at": {
+                        "name": "Дата снятия"
+                    },
+                    "contract_code": {
+                        "name": "Код договора"
+                    },
+                    "meter_code": {
+                        "name": "Код счётчика"
+                    },
+                    "serial": {
+                        "name": "Серийный номер"
+                    }
+                }
+            },
+            "meter_next_check": {
+                "name": "Дата следующей поверки",
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Код договора"
+                    },
+                    "meter_code": {
+                        "name": "Код счётчика"
+                    },
+                    "next_check_date": {
+                        "name": "Дата следующей поверки"
                     },
                     "serial": {
                         "name": "Серийный номер"

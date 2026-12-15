@@ -2,7 +2,7 @@
 
 from typing import Final
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "binary_sensor"]
 
 CONF_GRAPHQL_TOKEN: Final = "graphql_token"
 CONF_INVERT_INVOICES: Final = "invert_invoices"
@@ -46,6 +46,7 @@ ATTR_PERSON: Final = "person"
 ATTR_DEPARTMENT: Final = "department"
 
 ATTR_COLLECTED_AT: Final = "collected_at"
+ATTR_NEXT_CHECK_DATE: Final = "next_check_date"
 ATTR_LAST_VALUE: Final = "last_value"
 ATTR_LAST_COST: Final = "last_cost"
 ATTR_LAST_CHARGED: Final = "last_charged"

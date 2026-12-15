@@ -1,7 +1,15 @@
 {
     "config": {
+        "abort": {
+            "api_error": "An error occurred while exchanging data with the Mosoblgaz API. Error data is available in the log.",
+            "cannot_connect": "Failed to connect to the Mosoblgaz API. Please try again later.",
+            "partial_offline": "Mosoblgaz service has been suspended for temporary technical work.\nPlease try to set up later.",
+            "wrong_account": "The credentials belong to a different Mosoblgaz account."
+        },
         "error": {
             "api_error": "An error occurred while exchanging data with the Mosoblgaz API. Error data is available in the log.",
+            "empty_temporary_token": "Could not obtain a temporary token. Please try again.",
+            "invalid_captcha": "Invalid CAPTCHA. Please try again.",
             "invalid_credentials": "Invalid username or password.",
             "partial_offline": "Mosoblgaz service has been suspended for temporary technical work.\nPlease try to set up later."
         },
@@ -35,6 +43,29 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "meter_verification_overdue": {
+                "name": "Verification overdue",
+                "state": {
+                    "on": "Overdue",
+                    "off": "OK"
+                },
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "next_check_date": {
+                        "name": "Next verification date"
+                    },
+                    "serial": {
+                        "name": "Serial number"
+                    }
+                }
+            }
+        },
         "sensor": {
             "contract": {
                 "name": "Balance",
@@ -246,6 +277,40 @@
                     },
                     "serial": {
                         "name": "Serial Number"
+                    }
+                }
+            },
+            "meter_consumption": {
+                "name": "Consumption for last period",
+                "state_attributes": {
+                    "collected_at": {
+                        "name": "Collection Date"
+                    },
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "serial": {
+                        "name": "Serial number"
+                    }
+                }
+            },
+            "meter_next_check": {
+                "name": "Next verification date",
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "next_check_date": {
+                        "name": "Next verification date"
+                    },
+                    "serial": {
+                        "name": "Serial number"
                     }
                 }
             }

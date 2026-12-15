@@ -100,6 +100,8 @@ async def async_setup_entry(
 
         for meter in contract.meters.values():
             new_entities.append(MosoblgazMeterSensor(coordinator, meter))
+            new_entities.append(MosoblgazMeterNextCheckSensor(coordinator, meter))
+            new_entities.append(MosoblgazMeterConsumptionSensor(coordinator, meter))
 
         for device in contract.devices.values():
             if device.is_archived:
@@ -415,6 +417,86 @@ class MosoblgazMeterSensor(MosoblgazBaseDeviceSensor[Meter]):
 
     async def async_service_remove_last_indication(self, **call_data):
         pass
+
+
+class MosoblgazBaseMeterSensor(MosoblgazBaseDeviceSensor[Meter], ABC):
+    """Base class for additional sensors tied to a meter."""
+
+    def __init__(self, coordinator, meter: Meter) -> None:
+        super().__init__(coordinator, meter)
+        self._attr_extra_state_attributes.update(
+            {
+                ATTR_METER_CODE: meter.device_id,
+                ATTR_SERIAL: meter.serial,
+            }
+        )
+
+    def _set_initial_state(self) -> None:
+        """Reset entity state and extra attributes."""
+
+    def _handle_device_update(self) -> None:
+        """Update entity from current meter data."""
+
+
+class MosoblgazMeterNextCheckSensor(MosoblgazBaseMeterSensor):
+    """Date of the next meter verification."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_device_class = SensorDeviceClass.DATE
+    _attr_icon = "mdi:calendar-check"
+    _attr_translation_key = "meter_next_check"
+
+    def __init__(self, coordinator, meter: Meter) -> None:
+        super().__init__(coordinator, meter)
+        self._attr_unique_id = "meter_next_check_{}".format(meter.device_id)
+        self._set_initial_state()
+
+    def _set_initial_state(self) -> None:
+        self._attr_native_value = None
+        self._attr_extra_state_attributes[ATTR_NEXT_CHECK_DATE] = None
+        self._attr_icon = "mdi:calendar-check"
+
+    def _handle_device_update(self) -> None:
+        next_check = self.device.date_next_check
+        self._attr_native_value = next_check
+        self._attr_extra_state_attributes[ATTR_NEXT_CHECK_DATE] = (
+            next_check.isoformat() if next_check else None
+        )
+        self._attr_icon = (
+            "mdi:calendar-alert"
+            if next_check and next_check < date.today()
+            else "mdi:calendar-check"
+        )
+
+
+class MosoblgazMeterConsumptionSensor(MosoblgazBaseMeterSensor):
+    """Gas consumption for the last reported period."""
+
+    _attr_icon = "mdi:chart-bar"
+    _attr_native_unit_of_measurement: str = UnitOfVolume.CUBIC_METERS
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_suggested_display_precision: int = 0
+    _attr_translation_key = "meter_consumption"
+
+    def __init__(self, coordinator, meter: Meter) -> None:
+        super().__init__(coordinator, meter)
+        self._attr_unique_id = "meter_consumption_{}".format(meter.device_id)
+        self._set_initial_state()
+
+    def _set_initial_state(self) -> None:
+        self._attr_native_value = None
+        self._attr_extra_state_attributes[ATTR_COLLECTED_AT] = None
+
+    def _handle_device_update(self) -> None:
+        history_entry = self.device.last_history_entry
+        if history_entry is None:
+            self._set_initial_state()
+            return
+
+        self._attr_native_value = history_entry.delta
+        self._attr_extra_state_attributes[ATTR_COLLECTED_AT] = (
+            history_entry.collected_at.isoformat()
+        )
 
 
 class MosoblgazDeviceEOLSensor(MosoblgazBaseDeviceSensor[Device]):

@@ -35,6 +35,29 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "meter_verification_overdue": {
+                "name": "Verification overdue",
+                "state": {
+                    "on": "Overdue",
+                    "off": "OK"
+                },
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "next_check_date": {
+                        "name": "Next verification date"
+                    },
+                    "serial": {
+                        "name": "Serial number"
+                    }
+                }
+            }
+        },
         "sensor": {
             "contract": {
                 "name": "Balance",
@@ -246,6 +269,40 @@
                     },
                     "serial": {
                         "name": "Serial Number"
+                    }
+                }
+            },
+            "meter_consumption": {
+                "name": "Consumption for last period",
+                "state_attributes": {
+                    "collected_at": {
+                        "name": "Collection Date"
+                    },
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "serial": {
+                        "name": "Serial number"
+                    }
+                }
+            },
+            "meter_next_check": {
+                "name": "Next verification date",
+                "state_attributes": {
+                    "contract_code": {
+                        "name": "Contract code"
+                    },
+                    "meter_code": {
+                        "name": "Meter code"
+                    },
+                    "next_check_date": {
+                        "name": "Next verification date"
+                    },
+                    "serial": {
+                        "name": "Serial number"
                     }
                 }
             }
