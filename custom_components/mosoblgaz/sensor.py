@@ -20,7 +20,7 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import ATTR_ENTITY_ID, ATTR_MODEL, EntityCategory, UnitOfVolume
+from homeassistant.const import ATTR_ENTITY_ID, EntityCategory, UnitOfVolume
 from homeassistant.core import HomeAssistant, SupportsResponse
 
 from custom_components.mosoblgaz import (
@@ -218,14 +218,21 @@ class MosoblgazBaseDeviceSensor(MosoblgazBaseSensor, Generic[_TDevice]):
         self.device: _TDevice = device
         super().__init__(coordinator, device.contract)
 
+        # Device registry fields must be strings, while the API may return ints.
+        model = str(device.model) if device.model is not None else None
+        manufacturer = (
+            str(device.manufacturer) if device.manufacturer is not None else None
+        )
+        serial_number = str(device.serial) if device.serial is not None else None
+
         # Set initial attributes
         self._attr_device_info = DeviceInfo(
             translation_key="device",
-            translation_placeholders={ATTR_MODEL: device.model},
-            model=device.model,
-            manufacturer=device.manufacturer,
-            model_id=device.device_class_code,
-            serial_number=device.serial,
+            translation_placeholders={ATTR_MODEL: model or ""},
+            model=model,
+            manufacturer=manufacturer,
+            model_id=str(device.device_class_code),
+            serial_number=serial_number,
             identifiers={(DOMAIN, "device_{}".format(device.device_id))},
             via_device=(DOMAIN, "contract_{}".format(device.contract.contract_id)),
         )

@@ -22,6 +22,7 @@ RUB_CURRENCY: Final = "RUB"
 ATTR_CONTRACT_CODE: Final = "contract_code"
 
 # Device attributes
+ATTR_MODEL: Final = "model"
 ATTR_DEVICE_CODE: Final = "device_code"
 ATTR_CLASS_NAME: Final = "class_name"
 

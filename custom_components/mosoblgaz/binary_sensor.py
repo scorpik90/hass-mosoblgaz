@@ -8,7 +8,7 @@ from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
 )
-from homeassistant.const import ATTR_MODEL, EntityCategory
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -64,13 +64,20 @@ class MosoblgazMeterBinarySensor(MosoblgazCoordinatorEntity, BinarySensorEntity,
             ATTR_SERIAL: meter.serial,
             ATTR_NEXT_CHECK_DATE: None,
         }
+        # Device registry fields must be strings, while the API may return ints.
+        model = str(meter.model) if meter.model is not None else None
+        manufacturer = (
+            str(meter.manufacturer) if meter.manufacturer is not None else None
+        )
+        serial_number = str(meter.serial) if meter.serial is not None else None
+
         self._attr_device_info = DeviceInfo(
             translation_key="device",
-            translation_placeholders={ATTR_MODEL: meter.model},
-            model=meter.model,
-            manufacturer=meter.manufacturer,
-            model_id=meter.device_class_code,
-            serial_number=meter.serial,
+            translation_placeholders={ATTR_MODEL: model or ""},
+            model=model,
+            manufacturer=manufacturer,
+            model_id=str(meter.device_class_code),
+            serial_number=serial_number,
             identifiers={(DOMAIN, "device_{}".format(meter.device_id))},
             via_device=(DOMAIN, "contract_{}".format(meter.contract.contract_id)),
         )
